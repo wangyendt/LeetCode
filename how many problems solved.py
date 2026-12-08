@@ -22,6 +22,7 @@ files = list_all_files(
     outliers=['checkpoint',
               '\\Tools\\', '/Tools/',
               '\\Interview\\', '/Interview/',
+              '\\EngineeringArchive\\', '/EngineeringArchive/',
               '\\how many problems solved.py',
               '/how many problems solved.py',
               '\\search_contest_result.py',

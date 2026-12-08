@@ -112,3 +112,7 @@ venv.bak/
 *.7z
 *.rar
 *.exe
+
+# EngineeringArchive local binary DB & private project notes
+EngineeringArchive/data/leetcode.sqlite
+EngineeringArchive/local_private/
