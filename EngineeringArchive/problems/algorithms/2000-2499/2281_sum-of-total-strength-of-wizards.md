@@ -1,0 +1,150 @@
+---
+id: "2281"
+slug: "sum-of-total-strength-of-wizards"
+difficulty: "Hard"
+category: "Algorithms"
+tags: ["stack","array","prefix-sum","monotonic-stack"]
+ac_rate: 31.50278293135436
+likes: 140
+local_solved: true
+leetcode_cn_url: "https://leetcode.cn/problems/sum-of-total-strength-of-wizards/"
+leetcode_com_url: "https://leetcode.com/problems/sum-of-total-strength-of-wizards/"
+---
+
+# 2281. 巫师的总力量和 / Sum of Total Strength of Wizards
+
+## 中文题目
+
+作为国王的统治者，你有一支巫师军队听你指挥。
+
+给你一个下标从 **0** 开始的整数数组 `strength` ，其中 `strength[i]` 表示第 `i` 位巫师的力量值。对于连续的一组巫师（也就是这些巫师的力量值是 `strength` 的 **子数组**），**总力量** 定义为以下两个值的 **乘积** ：
+
+- 巫师中 **最弱** 的能力值。
+- 组中所有巫师的个人力量值 **之和** 。
+
+请你返回 **所有** 巫师组的 **总** 力量之和。由于答案可能很大，请将答案对 `109 + 7` **取余** 后返回。
+
+**子数组** 是一个数组里 **非空** 连续子序列。
+
+**示例 1：**
+
+```
+输入：strength = [1,3,1,2]
+输出：44
+解释：以下是所有连续巫师组：
+- [1,3,1,2] 中 [1] ，总力量值为 min([1]) * sum([1]) = 1 * 1 = 1
+- [1,3,1,2] 中 [3] ，总力量值为 min([3]) * sum([3]) = 3 * 3 = 9
+- [1,3,1,2] 中 [1] ，总力量值为 min([1]) * sum([1]) = 1 * 1 = 1
+- [1,3,1,2] 中 [2] ，总力量值为 min([2]) * sum([2]) = 2 * 2 = 4
+- [1,3,1,2] 中 [1,3] ，总力量值为 min([1,3]) * sum([1,3]) = 1 * 4 = 4
+- [1,3,1,2] 中 [3,1] ，总力量值为 min([3,1]) * sum([3,1]) = 1 * 4 = 4
+- [1,3,1,2] 中 [1,2] ，总力量值为 min([1,2]) * sum([1,2]) = 1 * 3 = 3
+- [1,3,1,2] 中 [1,3,1] ，总力量值为 min([1,3,1]) * sum([1,3,1]) = 1 * 5 = 5
+- [1,3,1,2] 中 [3,1,2] ，总力量值为 min([3,1,2]) * sum([3,1,2]) = 1 * 6 = 6
+- [1,3,1,2] 中 [1,3,1,2] ，总力量值为 min([1,3,1,2]) * sum([1,3,1,2]) = 1 * 7 = 7
+所有力量值之和为 1 + 9 + 1 + 4 + 4 + 4 + 3 + 5 + 6 + 7 = 44 。
+```
+
+**示例 2：**
+
+```
+输入：strength = [5,4,6]
+输出：213
+解释：以下是所有连续巫师组：
+- [5,4,6] 中 [5] ，总力量值为 min([5]) * sum([5]) = 5 * 5 = 25
+- [5,4,6] 中 [4] ，总力量值为 min([4]) * sum([4]) = 4 * 4 = 16
+- [5,4,6] 中 [6] ，总力量值为 min([6]) * sum([6]) = 6 * 6 = 36
+- [5,4,6] 中 [5,4] ，总力量值为 min([5,4]) * sum([5,4]) = 4 * 9 = 36
+- [5,4,6] 中 [4,6] ，总力量值为 min([4,6]) * sum([4,6]) = 4 * 10 = 40
+- [5,4,6] 中 [5,4,6] ，总力量值为 min([5,4,6]) * sum([5,4,6]) = 4 * 15 = 60
+所有力量值之和为 25 + 16 + 36 + 36 + 40 + 60 = 213 。
+```
+
+**提示：**
+
+- `1 <= strength.length <= 105`
+- `1 <= strength[i] <= 109`
+
+## English Statement
+
+As the ruler of a kingdom, you have an army of wizards at your command.
+
+You are given a **0-indexed** integer array `strength`, where `strength[i]` denotes the strength of the `ith` wizard. For a **contiguous** group of wizards (i.e. the wizards' strengths form a **subarray** of `strength`), the **total strength** is defined as the **product** of the following two values:
+
+- The strength of the **weakest** wizard in the group.
+- The **total** of all the individual strengths of the wizards in the group.
+
+Return *the **sum** of the total strengths of **all** contiguous groups of wizards*. Since the answer may be very large, return it **modulo** `109 + 7`.
+
+A **subarray** is a contiguous **non-empty** sequence of elements within an array.
+
+**Example 1:**
+
+```
+Input: strength = [1,3,1,2]
+Output: 44
+Explanation: The following are all the contiguous groups of wizards:
+- [1] from [1,3,1,2] has a total strength of min([1]) * sum([1]) = 1 * 1 = 1
+- [3] from [1,3,1,2] has a total strength of min([3]) * sum([3]) = 3 * 3 = 9
+- [1] from [1,3,1,2] has a total strength of min([1]) * sum([1]) = 1 * 1 = 1
+- [2] from [1,3,1,2] has a total strength of min([2]) * sum([2]) = 2 * 2 = 4
+- [1,3] from [1,3,1,2] has a total strength of min([1,3]) * sum([1,3]) = 1 * 4 = 4
+- [3,1] from [1,3,1,2] has a total strength of min([3,1]) * sum([3,1]) = 1 * 4 = 4
+- [1,2] from [1,3,1,2] has a total strength of min([1,2]) * sum([1,2]) = 1 * 3 = 3
+- [1,3,1] from [1,3,1,2] has a total strength of min([1,3,1]) * sum([1,3,1]) = 1 * 5 = 5
+- [3,1,2] from [1,3,1,2] has a total strength of min([3,1,2]) * sum([3,1,2]) = 1 * 6 = 6
+- [1,3,1,2] from [1,3,1,2] has a total strength of min([1,3,1,2]) * sum([1,3,1,2]) = 1 * 7 = 7
+The sum of all the total strengths is 1 + 9 + 1 + 4 + 4 + 4 + 3 + 5 + 6 + 7 = 44.
+```
+
+**Example 2:**
+
+```
+Input: strength = [5,4,6]
+Output: 213
+Explanation: The following are all the contiguous groups of wizards: 
+- [5] from [5,4,6] has a total strength of min([5]) * sum([5]) = 5 * 5 = 25
+- [4] from [5,4,6] has a total strength of min([4]) * sum([4]) = 4 * 4 = 16
+- [6] from [5,4,6] has a total strength of min([6]) * sum([6]) = 6 * 6 = 36
+- [5,4] from [5,4,6] has a total strength of min([5,4]) * sum([5,4]) = 4 * 9 = 36
+- [4,6] from [5,4,6] has a total strength of min([4,6]) * sum([4,6]) = 4 * 10 = 40
+- [5,4,6] from [5,4,6] has a total strength of min([5,4,6]) * sum([5,4,6]) = 4 * 15 = 60
+The sum of all the total strengths is 25 + 16 + 36 + 36 + 40 + 60 = 213.
+```
+
+**Constraints:**
+
+- `1 <= strength.length <= 105`
+- `1 <= strength[i] <= 109`
+
+## Hints
+
+- Consider the contribution of each wizard to the answer.
+- Can you efficiently calculate the total contribution to the answer for all subarrays that end at each index?
+- Denote the total contribution of all subarrays ending at index i as solve\[i\]. Can you express solve\[i\] in terms of solve\[m\] for some m < i?
+
+## Similar Questions
+
+- [下一个更大元素 I](https://leetcode.cn/problems/next-greater-element-i/) (Easy)
+- [子数组的最小值之和](https://leetcode.cn/problems/sum-of-subarray-minimums/) (Medium)
+- [队列中可以看到的人数](https://leetcode.cn/problems/number-of-visible-people-in-a-queue/) (Hard)
+- [子数组范围和](https://leetcode.cn/problems/sum-of-subarray-ranges/) (Medium)
+
+## Python3 Starter Code
+
+```python
+class Solution:
+    def totalStrength(self, strength: List[int]) -> int:
+        
+```
+
+## C++ Starter Code
+
+```cpp
+class Solution {
+public:
+    int totalStrength(vector<int>& strength) {
+        
+    }
+};
+```
