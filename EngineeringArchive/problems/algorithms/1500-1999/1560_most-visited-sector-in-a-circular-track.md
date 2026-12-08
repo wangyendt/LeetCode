@@ -1,0 +1,126 @@
+---
+id: "1560"
+slug: "most-visited-sector-in-a-circular-track"
+difficulty: "Easy"
+category: "Algorithms"
+tags: ["array","simulation"]
+ac_rate: 58.910402429764616
+likes: 53
+local_solved: true
+leetcode_cn_url: "https://leetcode.cn/problems/most-visited-sector-in-a-circular-track/"
+leetcode_com_url: "https://leetcode.com/problems/most-visited-sector-in-a-circular-track/"
+---
+
+# 1560. 圆形赛道上经过次数最多的扇区 / Most Visited Sector in  a Circular Track
+
+## 中文题目
+
+给你一个整数 `n` 和一个整数数组 `rounds` 。有一条圆形赛道由 `n` 个扇区组成，扇区编号从 `1` 到 `n` 。现将在这条赛道上举办一场马拉松比赛，该马拉松全程由 `m` 个阶段组成。其中，第 `i` 个阶段将会从扇区 `rounds[i - 1]` 开始，到扇区 `rounds[i]` 结束。举例来说，第 `1` 阶段从 `rounds[0]` 开始，到 `rounds[1]` 结束。
+
+请你以数组形式返回经过次数最多的那几个扇区，按扇区编号 **升序** 排列。
+
+注意，赛道按扇区编号升序逆时针形成一个圆（请参见第一个示例）。
+
+**示例 1：**
+
+![](https://assets.leetcode.cn/aliyun-lc-upload/uploads/2020/08/22/3rd45e.jpg)
+
+```
+输入：n = 4, rounds = [1,3,1,2]
+输出：[1,2]
+解释：本场马拉松比赛从扇区 1 开始。经过各个扇区的次序如下所示：
+1 --> 2 --> 3（阶段 1 结束）--> 4 --> 1（阶段 2 结束）--> 2（阶段 3 结束，即本场马拉松结束）
+其中，扇区 1 和 2 都经过了两次，它们是经过次数最多的两个扇区。扇区 3 和 4 都只经过了一次。
+```
+
+**示例 2：**
+
+```
+输入：n = 2, rounds = [2,1,2,1,2,1,2,1,2]
+输出：[2]
+```
+
+**示例 3：**
+
+```
+输入：n = 7, rounds = [1,3,5,7]
+输出：[1,2,3,4,5,6,7]
+```
+
+**提示：**
+
+- `2 <= n <= 100`
+- `1 <= m <= 100`
+- `rounds.length == m + 1`
+- `1 <= rounds[i] <= n`
+- `rounds[i] != rounds[i + 1]` ，其中 `0 <= i < m`
+
+## English Statement
+
+Given an integer `n` and an integer array `rounds`. We have a circular track which consists of `n` sectors labeled from `1` to `n`. A marathon will be held on this track, the marathon consists of `m` rounds. The `ith` round starts at sector `rounds[i - 1]` and ends at sector `rounds[i]`. For example, round 1 starts at sector `rounds[0]` and ends at sector `rounds[1]`
+
+Return *an array of the most visited sectors* sorted in **ascending** order.
+
+Notice that you circulate the track in ascending order of sector numbers in the counter-clockwise direction (See the first example).
+
+**Example 1:**
+
+![](https://assets.leetcode.com/uploads/2020/08/14/tmp.jpg)
+
+```
+Input: n = 4, rounds = [1,3,1,2]
+Output: [1,2]
+Explanation: The marathon starts at sector 1. The order of the visited sectors is as follows:
+1 --> 2 --> 3 (end of round 1) --> 4 --> 1 (end of round 2) --> 2 (end of round 3 and the marathon)
+We can see that both sectors 1 and 2 are visited twice and they are the most visited sectors. Sectors 3 and 4 are visited only once.
+```
+
+**Example 2:**
+
+```
+Input: n = 2, rounds = [2,1,2,1,2,1,2,1,2]
+Output: [2]
+```
+
+**Example 3:**
+
+```
+Input: n = 7, rounds = [1,3,5,7]
+Output: [1,2,3,4,5,6,7]
+```
+
+**Constraints:**
+
+- `2 <= n <= 100`
+- `1 <= m <= 100`
+- `rounds.length == m + 1`
+- `1 <= rounds[i] <= n`
+- `rounds[i] != rounds[i + 1]` for `0 <= i < m`
+
+## Hints
+
+- For each round increment the visits of the sectors visited during the marathon with 1.
+- Determine the max number of visits, and return any sector visited the max number of visits.
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+```python
+class Solution:
+    def mostVisited(self, n: int, rounds: list[int]) -> list[int]:
+        
+```
+
+## C++ Starter Code
+
+```cpp
+class Solution {
+public:
+    vector<int> mostVisited(int n, vector<int>& rounds) {
+        
+    }
+};
+```

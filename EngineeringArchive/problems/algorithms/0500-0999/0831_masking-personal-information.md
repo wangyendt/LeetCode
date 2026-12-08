@@ -1,0 +1,197 @@
+---
+id: "831"
+slug: "masking-personal-information"
+difficulty: "Medium"
+category: "Algorithms"
+tags: ["string"]
+ac_rate: 54.773836956346585
+likes: 91
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/masking-personal-information/"
+leetcode_com_url: "https://leetcode.com/problems/masking-personal-information/"
+---
+
+# 831. 隐藏个人信息 / Masking Personal Information
+
+## 中文题目
+
+给你一条个人信息字符串 `s` ，可能表示一个 **邮箱地址** ，也可能表示一串 **电话号码** 。返回按如下规则 **隐藏** 个人信息后的结果：
+
+**电子邮件地址：**
+
+一个电子邮件地址由以下部分组成：
+
+- 一个 **名字** ，由大小写英文字母组成，后面跟着
+- 一个 `'@'` 字符，后面跟着
+- 一个 **域名** ，由大小写英文字母和一个位于中间的 `'.'` 字符组成。`'.'` 不会是域名的第一个或者最后一个字符。
+
+要想隐藏电子邮件地址中的个人信息：
+
+- **名字** 和 **域名** 部分的大写英文字母应当转换成小写英文字母。
+- **名字** 中间的字母（即，除第一个和最后一个字母外）必须用 5 个 `"*****"` 替换。
+
+**电话号码：**
+
+一个电话号码应当按下述格式组成：
+
+- 电话号码可以由 10-13 位数字组成
+- 后 10 位构成 **本地号码**
+- 前面剩下的 0-3 位，构成 **国家代码**
+- 利用 `{'+', '-', '(', ')', ' '}` 这些 **分隔字符** 按某种形式对上述数字进行分隔
+
+要想隐藏电话号码中的个人信息：
+
+- 移除所有 **分隔字符**
+- 隐藏个人信息后的电话号码应该遵从这种格式：
+
+  - `"***-***-XXXX"` 如果国家代码为 0 位数字
+  - `"+*-***-***-XXXX"` 如果国家代码为 1 位数字
+  - `"+**-***-***-XXXX"` 如果国家代码为 2 位数字
+  - `"+***-***-***-XXXX"` 如果国家代码为 3 位数字
+- `"XXXX"` 是最后 4 位 **本地号码**
+
+**示例 1：**
+
+```
+输入：s = "LeetCode@LeetCode.com"
+输出："l*****e@leetcode.com"
+解释：s 是一个电子邮件地址。
+名字和域名都转换为小写，名字的中间用 5 个 * 替换。
+```
+
+**示例 2：**
+
+```
+输入：s = "AB@qq.com"
+输出："a*****b@qq.com"
+解释：s 是一个电子邮件地址。
+名字和域名都转换为小写，名字的中间用 5 个 * 替换。
+注意，尽管 "ab" 只有两个字符，但中间仍然必须有 5 个 * 。
+```
+
+**示例 3：**
+
+```
+输入：s = "1(234)567-890"
+输出："***-***-7890"
+解释：s 是一个电话号码。
+共计 10 位数字，所以本地号码为 10 位数字，国家代码为 0 位数字。
+因此，隐藏后的电话号码应该是 "***-***-7890" 。
+```
+
+**提示：**
+
+- `s` 是一个 **有效** 的电子邮件或者电话号码
+- 如果 `s` 是一个电子邮件：
+
+  - `8 <= s.length <= 40`
+  - `s` 是由大小写英文字母，恰好一个 `'@'` 字符，以及 `'.'` 字符组成
+- 如果 `s` 是一个电话号码：
+
+  - `10 <= s.length <= 20`
+  - `s` 是由数字、空格、字符 `'('`、`')'`、`'-'` 和 `'+'` 组成
+
+## English Statement
+
+You are given a personal information string `s`, representing either an **email address** or a **phone number**. Return *the **masked** personal information using the below rules*.
+
+**Email address:**
+
+An email address is:
+
+- A **name** consisting of **at least** two uppercase and lowercase English letters, followed by
+- The `'@'` symbol, followed by
+- The **domain** consisting of uppercase and lowercase English letters with a dot `'.'` somewhere in the middle (not the first or last character).
+
+To mask an email:
+
+- The uppercase letters in the **name** and **domain** must be converted to lowercase letters.
+- The middle letters of the **name** (i.e., all but the first and last letters) must be replaced by 5 asterisks `"*****"`.
+
+**Phone number:**
+
+A phone number is formatted as follows:
+
+- The phone number contains 10-13 digits.
+- The last 10 digits make up the **local number**.
+- The remaining 0-3 digits, in the beginning, make up the **country code**.
+- **Separation characters** from the set `{'+', '-', '(', ')', ' '}` separate the above digits in some way.
+
+To mask a phone number:
+
+- Remove all **separation characters**.
+- The masked phone number should have the form:
+
+  - `"***-***-XXXX"` if the country code has 0 digits.
+  - `"+*-***-***-XXXX"` if the country code has 1 digit.
+  - `"+**-***-***-XXXX"` if the country code has 2 digits.
+  - `"+***-***-***-XXXX"` if the country code has 3 digits.
+- `"XXXX"` is the last 4 digits of the **local number**.
+
+**Example 1:**
+
+```
+Input: s = "LeetCode@LeetCode.com"
+Output: "l*****e@leetcode.com"
+Explanation: s is an email address.
+The name and domain are converted to lowercase, and the middle of the name is replaced by 5 asterisks.
+```
+
+**Example 2:**
+
+```
+Input: s = "AB@qq.com"
+Output: "a*****b@qq.com"
+Explanation: s is an email address.
+The name and domain are converted to lowercase, and the middle of the name is replaced by 5 asterisks.
+Note that even though "ab" is 2 characters, it still must have 5 asterisks in the middle.
+```
+
+**Example 3:**
+
+```
+Input: s = "1(234)567-890"
+Output: "***-***-7890"
+Explanation: s is a phone number.
+There are 10 digits, so the local number is 10 digits and the country code is 0 digits.
+Thus, the resulting masked number is "***-***-7890".
+```
+
+**Constraints:**
+
+- `s` is either a **valid** email or a phone number.
+- If `s` is an email:
+
+  - `8 <= s.length <= 40`
+  - `s` consists of uppercase and lowercase English letters and exactly one `'@'` symbol and `'.'` symbol.
+- If `s` is a phone number:
+
+  - `10 <= s.length <= 20`
+  - `s` consists of digits, spaces, and the symbols `'('`, `')'`, `'-'`, and `'+'`.
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+```python
+class Solution:
+    def maskPII(self, s: str) -> str:
+        
+```
+
+## C++ Starter Code
+
+```cpp
+class Solution {
+public:
+    string maskPII(string s) {
+        
+    }
+};
+```

@@ -1,0 +1,102 @@
+---
+id: "846"
+slug: "hand-of-straights"
+difficulty: "Medium"
+category: "Algorithms"
+tags: ["greedy","array","hash-table","sorting"]
+ac_rate: 57.52669611076059
+likes: 275
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/hand-of-straights/"
+leetcode_com_url: "https://leetcode.com/problems/hand-of-straights/"
+---
+
+# 846. 一手顺子 / Hand of Straights
+
+## 中文题目
+
+Alice 手中有一把牌，她想要重新排列这些牌，分成若干组，使每一组的牌数都是 `groupSize` ，并且由 `groupSize` 张连续的牌组成。
+
+给你一个整数数组 `hand` 其中 `hand[i]` 是写在第 `i` 张牌上的**数值**。如果她可能重新排列这些牌，返回 `true` ；否则，返回 `false` 。
+
+**示例 1：**
+
+```
+输入：hand = [1,2,3,6,2,3,4,7,8], groupSize = 3
+输出：true
+解释：Alice 手中的牌可以被重新排列为 [1,2,3]，[2,3,4]，[6,7,8]。
+```
+
+**示例 2：**
+
+```
+输入：hand = [1,2,3,4,5], groupSize = 4
+输出：false
+解释：Alice 手中的牌无法被重新排列成几个大小为 4 的组。
+```
+
+**提示：**
+
+- `1 <= hand.length <= 104`
+- `0 <= hand[i] <= 109`
+- `1 <= groupSize <= hand.length`
+
+**注意：**此题目与 1296 重复：[https://leetcode.cn/problems/divide-array-in-sets-of-k-consecutive-numbers/](https://leetcode.cn/problems/divide-array-in-sets-of-k-consecutive-numbers/)
+
+## English Statement
+
+Alice has some number of cards and she wants to rearrange the cards into groups so that each group is of size `groupSize`, and consists of `groupSize` consecutive cards.
+
+Given an integer array `hand` where `hand[i]` is the value written on the `ith` card and an integer `groupSize`, return `true` if she can rearrange the cards, or `false` otherwise.
+
+**Example 1:**
+
+```
+Input: hand = [1,2,3,6,2,3,4,7,8], groupSize = 3
+Output: true
+Explanation: Alice's hand can be rearranged as [1,2,3],[2,3,4],[6,7,8]
+```
+
+**Example 2:**
+
+```
+Input: hand = [1,2,3,4,5], groupSize = 4
+Output: false
+Explanation: Alice's hand can not be rearranged into groups of 4.
+
+```
+
+**Constraints:**
+
+- `1 <= hand.length <= 104`
+- `0 <= hand[i] <= 109`
+- `1 <= groupSize <= hand.length`
+
+**Note:** This question is the same as 1296: [https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/](https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/)
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+```python
+class Solution:
+    def isNStraightHand(self, hand: list[int], groupSize: int) -> bool:
+        
+```
+
+## C++ Starter Code
+
+```cpp
+class Solution {
+public:
+    bool isNStraightHand(vector<int>& hand, int groupSize) {
+        
+    }
+};
+```
