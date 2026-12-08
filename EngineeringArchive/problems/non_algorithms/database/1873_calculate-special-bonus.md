@@ -1,0 +1,134 @@
+---
+id: "1873"
+slug: "calculate-special-bonus"
+difficulty: "Easy"
+category: "Database"
+tags: ["database"]
+ac_rate: 60.46024684415076
+likes: 222
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/calculate-special-bonus/"
+leetcode_com_url: "https://leetcode.com/problems/calculate-special-bonus/"
+---
+
+# 1873. 计算特殊奖金 / Calculate Special Bonus
+
+## 中文题目
+
+表: `Employees`
+
+```
++-------------+---------+
+| 列名        | 类型     |
++-------------+---------+
+| employee_id | int     |
+| name        | varchar |
+| salary      | int     |
++-------------+---------+
+employee_id 是这个表的主键(具有唯一值的列)。
+此表的每一行给出了雇员id ，名字和薪水。
+```
+
+编写解决方案，计算每个雇员的奖金。如果一个雇员的 id 是 **奇数** 并且他的名字不是以 `'M'` **开头**，那么他的奖金是他工资的 `100%` ，否则奖金为 `0` 。
+
+返回的结果按照 `employee_id` 排序。
+
+返回结果格式如下面的例子所示。
+
+**示例 1:**
+
+```
+输入：
+Employees 表:
++-------------+---------+--------+
+| employee_id | name    | salary |
++-------------+---------+--------+
+| 2           | Meir    | 3000   |
+| 3           | Michael | 3800   |
+| 7           | Addilyn | 7400   |
+| 8           | Juan    | 6100   |
+| 9           | Kannon  | 7700   |
++-------------+---------+--------+
+输出：
++-------------+-------+
+| employee_id | bonus |
++-------------+-------+
+| 2           | 0     |
+| 3           | 0     |
+| 7           | 7400  |
+| 8           | 0     |
+| 9           | 7700  |
++-------------+-------+
+解释：
+因为雇员id是偶数，所以雇员id 是2和8的两个雇员得到的奖金是0。
+雇员id为3的因为他的名字以'M'开头，所以，奖金是0。
+其他的雇员得到了百分之百的奖金。
+```
+
+## English Statement
+
+Table: `Employees`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| employee_id | int     |
+| name        | varchar |
+| salary      | int     |
++-------------+---------+
+employee_id is the primary key (column with unique values) for this table.
+Each row of this table indicates the employee ID, employee name, and salary.
+```
+
+Write a solution to calculate the bonus of each employee. The bonus of an employee is `100%` of their salary if the ID of the employee is **an odd number** and **the employee's name does not start with the character** `'M'`. The bonus of an employee is `0` otherwise.
+
+Return the result table ordered by `employee_id`.
+
+The result format is in the following example.
+
+**Example 1:**
+
+```
+Input: 
+Employees table:
++-------------+---------+--------+
+| employee_id | name    | salary |
++-------------+---------+--------+
+| 2           | Meir    | 3000   |
+| 3           | Michael | 3800   |
+| 7           | Addilyn | 7400   |
+| 8           | Juan    | 6100   |
+| 9           | Kannon  | 7700   |
++-------------+---------+--------+
+Output: 
++-------------+-------+
+| employee_id | bonus |
++-------------+-------+
+| 2           | 0     |
+| 3           | 0     |
+| 7           | 7400  |
+| 8           | 0     |
+| 9           | 7700  |
++-------------+-------+
+Explanation: 
+The employees with IDs 2 and 8 get 0 bonus because they have an even employee_id.
+The employee with ID 3 gets 0 bonus because their name starts with 'M'.
+The rest of the employees get a 100% bonus.
+```
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._

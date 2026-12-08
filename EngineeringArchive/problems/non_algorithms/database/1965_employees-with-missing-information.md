@@ -1,0 +1,170 @@
+---
+id: "1965"
+slug: "employees-with-missing-information"
+difficulty: "Easy"
+category: "Database"
+tags: ["database"]
+ac_rate: 70.5265122451942
+likes: 120
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/employees-with-missing-information/"
+leetcode_com_url: "https://leetcode.com/problems/employees-with-missing-information/"
+---
+
+# 1965. 丢失信息的雇员 / Employees With Missing Information
+
+## 中文题目
+
+表: `Employees`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| employee_id | int     |
+| name        | varchar |
++-------------+---------+
+employee_id 是该表中具有唯一值的列。
+每一行表示雇员的 id 和他的姓名。
+```
+
+表: `Salaries`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| employee_id | int     |
+| salary      | int     |
++-------------+---------+
+employee_id 是该表中具有唯一值的列。
+每一行表示雇员的 id 和他的薪水。
+```
+
+编写解决方案，找到所有 **丢失信息** 的雇员 id。当满足下面一个条件时，就被认为是雇员的信息丢失：
+
+- 雇员的 **姓名** 丢失了，或者
+- 雇员的 **薪水信息** 丢失了
+
+返回这些雇员的 id `employee_id` ， **从小到大排序** 。
+
+查询结果格式如下面的例子所示。
+
+**示例 1：**
+
+```
+输入：
+Employees table:
++-------------+----------+
+| employee_id | name     |
++-------------+----------+
+| 2           | Crew     |
+| 4           | Haven    |
+| 5           | Kristian |
++-------------+----------+
+Salaries table:
++-------------+--------+
+| employee_id | salary |
++-------------+--------+
+| 5           | 76071  |
+| 1           | 22517  |
+| 4           | 63539  |
++-------------+--------+
+输出：
++-------------+
+| employee_id |
++-------------+
+| 1           |
+| 2           |
++-------------+
+解释：
+雇员 1，2，4，5 都在这个公司工作。
+1 号雇员的姓名丢失了。
+2 号雇员的薪水信息丢失了。
+```
+
+## English Statement
+
+Table: `Employees`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| employee_id | int     |
+| name        | varchar |
++-------------+---------+
+employee_id is the column with unique values for this table.
+Each row of this table indicates the name of the employee whose ID is employee_id.
+```
+
+Table: `Salaries`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| employee_id | int     |
+| salary      | int     |
++-------------+---------+
+employee_id is the column with unique values for this table.
+Each row of this table indicates the salary of the employee whose ID is employee_id.
+```
+
+Write a solution to report the IDs of all the employees with **missing information**. The information of an employee is missing if:
+
+- The employee's **name** is missing, or
+- The employee's **salary** is missing.
+
+Return the result table ordered by `employee_id` **in ascending order**.
+
+The result format is in the following example.
+
+**Example 1:**
+
+```
+Input: 
+Employees table:
++-------------+----------+
+| employee_id | name     |
++-------------+----------+
+| 2           | Crew     |
+| 4           | Haven    |
+| 5           | Kristian |
++-------------+----------+
+Salaries table:
++-------------+--------+
+| employee_id | salary |
++-------------+--------+
+| 5           | 76071  |
+| 1           | 22517  |
+| 4           | 63539  |
++-------------+--------+
+Output: 
++-------------+
+| employee_id |
++-------------+
+| 1           |
+| 2           |
++-------------+
+Explanation: 
+Employees 1, 2, 4, and 5 are working at this company.
+The name of employee 1 is missing.
+The salary of employee 2 is missing.
+```
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._

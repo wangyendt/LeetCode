@@ -1,0 +1,130 @@
+---
+id: "626"
+slug: "exchange-seats"
+difficulty: "Medium"
+category: "Database"
+tags: ["database"]
+ac_rate: 71.02853082533134
+likes: 549
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/exchange-seats/"
+leetcode_com_url: "https://leetcode.com/problems/exchange-seats/"
+---
+
+# 626. 换座位 / Exchange Seats
+
+## 中文题目
+
+表: `Seat`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| id          | int     |
+| student     | varchar |
++-------------+---------+
+id 是该表的主键（唯一值）列。
+该表的每一行都表示学生的姓名和 ID。
+ID 序列始终从 1 开始并连续增加。
+```
+
+编写解决方案来交换每两个连续的学生的座位号。如果学生的数量是奇数，则最后一个学生的id不交换。
+
+按 `id` **升序** 返回结果表。
+
+查询结果格式如下所示。
+
+**示例 1:**
+
+```
+输入: 
+Seat 表:
++----+---------+
+| id | student |
++----+---------+
+| 1  | Abbot   |
+| 2  | Doris   |
+| 3  | Emerson |
+| 4  | Green   |
+| 5  | Jeames  |
++----+---------+
+输出: 
++----+---------+
+| id | student |
++----+---------+
+| 1  | Doris   |
+| 2  | Abbot   |
+| 3  | Green   |
+| 4  | Emerson |
+| 5  | Jeames  |
++----+---------+
+解释:
+请注意，如果学生人数为奇数，则不需要更换最后一名学生的座位。
+```
+
+## English Statement
+
+Table: `Seat`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| id          | int     |
+| student     | varchar |
++-------------+---------+
+id is the primary key (unique value) column for this table.
+Each row of this table indicates the name and the ID of a student.
+The ID sequence always starts from 1 and increments continuously.
+```
+
+Write a solution to swap the seat id of every two consecutive students. If the number of students is odd, the id of the last student is not swapped.
+
+Return the result table ordered by `id` **in ascending order**.
+
+The result format is in the following example.
+
+**Example 1:**
+
+```
+Input: 
+Seat table:
++----+---------+
+| id | student |
++----+---------+
+| 1  | Abbot   |
+| 2  | Doris   |
+| 3  | Emerson |
+| 4  | Green   |
+| 5  | Jeames  |
++----+---------+
+Output: 
++----+---------+
+| id | student |
++----+---------+
+| 1  | Doris   |
+| 2  | Abbot   |
+| 3  | Green   |
+| 4  | Emerson |
+| 5  | Jeames  |
++----+---------+
+Explanation: 
+Note that if the number of students is odd, there is no need to change the last one's seat.
+```
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._

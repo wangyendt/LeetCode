@@ -1,0 +1,104 @@
+---
+id: "2666"
+slug: "allow-one-function-call"
+difficulty: "Easy"
+category: "JavaScript"
+tags: []
+ac_rate: 78.40489311451583
+likes: 9
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/allow-one-function-call/"
+leetcode_com_url: "https://leetcode.com/problems/allow-one-function-call/"
+---
+
+# 2666. 只允许一次函数调用 / Allow One Function Call
+
+## 中文题目
+
+给定一个函数 `fn` ，它返回一个新的函数，返回的函数与原始函数完全相同，只不过它确保 `fn` 最多被调用一次。
+
+- 第一次调用返回的函数时，它应该返回与 `fn` 相同的结果。
+- 第一次后的每次调用，它应该返回 `undefined` 。
+
+**示例 1：**
+
+```
+输入：fn = (a,b,c) => (a + b + c), calls = [[1,2,3],[2,3,6]]
+输出：[{"calls":1,"value":6}]
+解释：
+const onceFn = once(fn);
+onceFn(1, 2, 3); // 6
+onceFn(2, 3, 6); // undefined, fn 没有被调用
+```
+
+**示例 2：**
+
+```
+输入：fn = (a,b,c) => (a * b * c), calls = [[5,7,4],[2,3,6],[4,6,8]]
+输出：[{"calls":1,"value":140}]
+解释：
+const onceFn = once(fn);
+onceFn(5, 7, 4); // 140
+onceFn(2, 3, 6); // undefined, fn 没有被调用
+onceFn(4, 6, 8); // undefined, fn 没有被调用
+```
+
+**提示：**
+
+- `calls` 是一个有效的 JSON 数组
+- `1 <= calls.length <= 10`
+- `1 <= calls[i].length <= 100`
+- `2 <= JSON.stringify(calls).length <= 1000`
+
+## English Statement
+
+Given a function `fn`, return a new function that is identical to the original function except that it ensures `fn` is called at most once.
+
+- The first time the returned function is called, it should return the same result as `fn`.
+- Every subsequent time it is called, it should return `undefined`.
+
+**Example 1:**
+
+```
+Input: fn = (a,b,c) => (a + b + c), calls = [[1,2,3],[2,3,6]]
+Output: [{"calls":1,"value":6}]
+Explanation:
+const onceFn = once(fn);
+onceFn(1, 2, 3); // 6
+onceFn(2, 3, 6); // undefined, fn was not called
+```
+
+**Example 2:**
+
+```
+Input: fn = (a,b,c) => (a * b * c), calls = [[5,7,4],[2,3,6],[4,6,8]]
+Output: [{"calls":1,"value":140}]
+Explanation:
+const onceFn = once(fn);
+onceFn(5, 7, 4); // 140
+onceFn(2, 3, 6); // undefined, fn was not called
+onceFn(4, 6, 8); // undefined, fn was not called
+```
+
+**Constraints:**
+
+- `calls` is a valid JSON array
+- `1 <= calls.length <= 10`
+- `1 <= calls[i].length <= 100`
+- `2 <= JSON.stringify(calls).length <= 1000`
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._

@@ -1,0 +1,124 @@
+---
+id: "196"
+slug: "delete-duplicate-emails"
+difficulty: "Easy"
+category: "Database"
+tags: ["database"]
+ac_rate: 67.0078936104558
+likes: 927
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/delete-duplicate-emails/"
+leetcode_com_url: "https://leetcode.com/problems/delete-duplicate-emails/"
+---
+
+# 196. 删除重复的电子邮箱 / Delete Duplicate Emails
+
+## 中文题目
+
+表: `Person`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| id          | int     |
+| email       | varchar |
++-------------+---------+
+id 是该表的主键列(具有唯一值的列)。
+该表的每一行包含一封电子邮件。电子邮件将不包含大写字母。
+```
+
+编写解决方案 **删除** 所有重复的电子邮件，只保留一个具有最小 `id` 的唯一电子邮件。
+
+（对于 SQL 用户，请注意你应该编写一个 `DELETE` 语句而不是 `SELECT` 语句。）
+
+（对于 Pandas 用户，请注意你应该直接修改 `Person` 表。）
+
+运行脚本后，显示的答案是 `Person` 表。驱动程序将首先编译并运行您的代码片段，然后再显示 `Person` 表。`Person` 表的最终顺序 **无关紧要** 。
+
+返回结果格式如下示例所示。
+
+**示例 1:**
+
+```
+输入: 
+Person 表:
++----+------------------+
+| id | email            |
++----+------------------+
+| 1  | john@example.com |
+| 2  | bob@example.com  |
+| 3  | john@example.com |
++----+------------------+
+输出: 
++----+------------------+
+| id | email            |
++----+------------------+
+| 1  | john@example.com |
+| 2  | bob@example.com  |
++----+------------------+
+解释: john@example.com重复两次。我们保留最小的Id = 1。
+```
+
+## English Statement
+
+Table: `Person`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| id          | int     |
+| email       | varchar |
++-------------+---------+
+id is the primary key (column with unique values) for this table.
+Each row of this table contains an email. The emails will not contain uppercase letters.
+```
+
+Write a solution to **delete** all duplicate emails, keeping only one unique email with the smallest `id`.
+
+For SQL users, please note that you are supposed to write a `DELETE` statement and not a `SELECT` one.
+
+For Pandas users, please note that you are supposed to modify `Person` in place.
+
+After running your script, the answer shown is the `Person` table. The driver will first compile and run your piece of code and then show the `Person` table. The final order of the `Person` table **does not matter**.
+
+The result format is in the following example.
+
+**Example 1:**
+
+```
+Input: 
+Person table:
++----+------------------+
+| id | email            |
++----+------------------+
+| 1  | john@example.com |
+| 2  | bob@example.com  |
+| 3  | john@example.com |
++----+------------------+
+Output: 
++----+------------------+
+| id | email            |
++----+------------------+
+| 1  | john@example.com |
+| 2  | bob@example.com  |
++----+------------------+
+Explanation: john@example.com is repeated two times. We keep the row with the smallest Id = 1.
+```
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._

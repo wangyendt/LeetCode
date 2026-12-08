@@ -1,0 +1,120 @@
+---
+id: "181"
+slug: "employees-earning-more-than-their-managers"
+difficulty: "Easy"
+category: "Database"
+tags: ["database"]
+ac_rate: 68.83119005479537
+likes: 818
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/employees-earning-more-than-their-managers/"
+leetcode_com_url: "https://leetcode.com/problems/employees-earning-more-than-their-managers/"
+---
+
+# 181. 超过经理收入的员工 / Employees Earning More Than Their Managers
+
+## 中文题目
+
+表：`Employee`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| id          | int     |
+| name        | varchar |
+| salary      | int     |
+| managerId   | int     |
++-------------+---------+
+id 是该表的主键（具有唯一值的列）。
+该表的每一行都表示雇员的ID、姓名、工资和经理的ID。
+```
+
+编写解决方案，找出收入比经理高的员工。
+
+以 **任意顺序** 返回结果表。
+
+结果格式如下所示。
+
+**示例 1:**
+
+```
+输入: 
+Employee 表:
++----+-------+--------+-----------+
+| id | name  | salary | managerId |
++----+-------+--------+-----------+
+| 1  | Joe   | 70000  | 3         |
+| 2  | Henry | 80000  | 4         |
+| 3  | Sam   | 60000  | Null      |
+| 4  | Max   | 90000  | Null      |
++----+-------+--------+-----------+
+输出: 
++----------+
+| Employee |
++----------+
+| Joe      |
++----------+
+解释: Joe 是唯一挣得比经理多的雇员。
+```
+
+## English Statement
+
+Table: `Employee`
+
+```
++-------------+---------+
+| Column Name | Type    |
++-------------+---------+
+| id          | int     |
+| name        | varchar |
+| salary      | int     |
+| managerId   | int     |
++-------------+---------+
+id is the primary key (column with unique values) for this table.
+Each row of this table indicates the ID of an employee, their name, salary, and the ID of their manager.
+```
+
+Write a solution to find the employees who earn more than their managers.
+
+Return the result table in **any order**.
+
+The result format is in the following example.
+
+**Example 1:**
+
+```
+Input: 
+Employee table:
++----+-------+--------+-----------+
+| id | name  | salary | managerId |
++----+-------+--------+-----------+
+| 1  | Joe   | 70000  | 3         |
+| 2  | Henry | 80000  | 4         |
+| 3  | Sam   | 60000  | Null      |
+| 4  | Max   | 90000  | Null      |
++----+-------+--------+-----------+
+Output: 
++----------+
+| Employee |
++----------+
+| Joe      |
++----------+
+Explanation: Joe is the only employee who earns more than his manager.
+```
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._

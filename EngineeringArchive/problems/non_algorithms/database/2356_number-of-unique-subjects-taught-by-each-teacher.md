@@ -1,0 +1,142 @@
+---
+id: "2356"
+slug: "number-of-unique-subjects-taught-by-each-teacher"
+difficulty: "Easy"
+category: "Database"
+tags: ["database"]
+ac_rate: 83.82090667164667
+likes: 56
+local_solved: false
+leetcode_cn_url: "https://leetcode.cn/problems/number-of-unique-subjects-taught-by-each-teacher/"
+leetcode_com_url: "https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/"
+---
+
+# 2356. 每位教师所教授的科目种类的数量 / Number of Unique Subjects Taught by Each Teacher
+
+## 中文题目
+
+表: `Teacher`
+
+```
++-------------+------+
+| Column Name | Type |
++-------------+------+
+| teacher_id  | int  |
+| subject_id  | int  |
+| dept_id     | int  |
++-------------+------+
+在 SQL 中，(subject_id, dept_id) 是该表的主键。
+该表中的每一行都表示，该教师(teacher_id)在该系(dept_id)里教授的课程(subject_id)。
+```
+
+查询每位老师在大学里教授的科目种类的数量。
+
+以 **任意顺序** 返回结果表。
+
+查询结果格式示例如下。
+
+**示例 1:**
+
+```
+输入: 
+Teacher 表:
++------------+------------+---------+
+| teacher_id | subject_id | dept_id |
++------------+------------+---------+
+| 1          | 2          | 3       |
+| 1          | 2          | 4       |
+| 1          | 3          | 3       |
+| 2          | 1          | 1       |
+| 2          | 2          | 1       |
+| 2          | 3          | 1       |
+| 2          | 4          | 1       |
++------------+------------+---------+
+输出:  
++------------+-----+
+| teacher_id | cnt |
++------------+-----+
+| 1          | 2   |
+| 2          | 4   |
++------------+-----+
+解释: 
+教师 1:
+  - 他在 3、4 系教科目 2。
+  - 他在 3 系教科目 3。
+教师 2:
+  - 他在 1 系教科目 1。
+  - 他在 1 系教科目 2。
+  - 他在 1 系教科目 3。
+  - 他在 1 系教科目 4。
+```
+
+## English Statement
+
+Table: `Teacher`
+
+```
++-------------+------+
+| Column Name | Type |
++-------------+------+
+| teacher_id  | int  |
+| subject_id  | int  |
+| dept_id     | int  |
++-------------+------+
+(subject_id, dept_id) is the primary key (combinations of columns with unique values) of this table.
+Each row in this table indicates that the teacher with teacher_id teaches the subject subject_id in the department dept_id.
+```
+
+Write a solution to calculate the number of unique subjects each teacher teaches in the university.
+
+Return the result table in **any order**.
+
+The result format is shown in the following example.
+
+**Example 1:**
+
+```
+Input: 
+Teacher table:
++------------+------------+---------+
+| teacher_id | subject_id | dept_id |
++------------+------------+---------+
+| 1          | 2          | 3       |
+| 1          | 2          | 4       |
+| 1          | 3          | 3       |
+| 2          | 1          | 1       |
+| 2          | 2          | 1       |
+| 2          | 3          | 1       |
+| 2          | 4          | 1       |
++------------+------------+---------+
+Output:  
++------------+-----+
+| teacher_id | cnt |
++------------+-----+
+| 1          | 2   |
+| 2          | 4   |
++------------+-----+
+Explanation: 
+Teacher 1:
+  - They teach subject 2 in departments 3 and 4.
+  - They teach subject 3 in department 3.
+Teacher 2:
+  - They teach subject 1 in department 1.
+  - They teach subject 2 in department 1.
+  - They teach subject 3 in department 1.
+  - They teach subject 4 in department 1.
+```
+
+## Hints
+
+_No hints available._
+
+## Similar Questions
+
+_No similar questions listed._
+
+## Python3 Starter Code
+
+_No starter code available._
+
+## C++ Starter Code
+
+_No starter code available._
